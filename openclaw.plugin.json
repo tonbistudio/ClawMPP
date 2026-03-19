@@ -1,0 +1,35 @@
+{
+  "id": "clawmpp",
+  "name": "ClawMPP",
+  "description": "Machine Payments Protocol — one wallet, every AI service, no API keys",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+      "tempo": {
+        "type": "object",
+        "properties": {
+          "address": { "type": "string", "description": "Tempo wallet address" },
+          "testnet": { "type": "boolean", "description": "Use Tempo testnet", "default": true },
+          "deposit": { "type": "string", "description": "Initial session deposit in human-readable units (e.g. '1' for $1)" },
+          "maxDeposit": { "type": "string", "description": "Max session deposit cap in human-readable units" }
+        }
+      },
+      "limits": {
+        "type": "object",
+        "properties": {
+          "per_call": { "type": "number", "description": "Max USD per single payment", "default": 1.00 },
+          "per_session": { "type": "number", "description": "Max USD per session", "default": 20.00 },
+          "daily": { "type": "number", "description": "Max USD per day", "default": 100.00 }
+        }
+      },
+      "auto_approve_under": { "type": "number", "description": "Auto-approve payments under this USD amount", "default": 0.25 },
+      "allowed_services": { "type": "array", "items": { "type": "string" }, "default": [] },
+      "blocked_services": { "type": "array", "items": { "type": "string" }, "default": [] }
+    }
+  },
+  "uiHints": {
+    "tempo.address": { "label": "Tempo Wallet Address", "sensitive": true }
+  }
+}

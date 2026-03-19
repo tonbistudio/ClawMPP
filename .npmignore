@@ -1,0 +1,9 @@
+src/
+tests/
+scripts/
+.claude/
+.github/
+ClawMPP_SPEC.md
+tsconfig.json
+vitest.config.ts
+*.tgz
